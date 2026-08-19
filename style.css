@@ -1,0 +1,358 @@
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    background-color: black;
+    color:white;
+    min-height:100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0px;
+    padding:0px;
+    
+
+}
+
+header{
+    background-color: #0b0b0b;
+    width:100%;
+    height: 85px;
+    border-bottom: 0.1px solid #252525;
+    box-sizing: border-box;
+      
+
+}
+
+nav{
+    display: flex;
+    min-height: 80px;
+    align-items: center;
+    gap:50px;
+
+}
+
+nav .logo{
+    color:#d4af37;
+    font-weight: 800;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-left:3%;
+    width:10%;
+
+}
+
+nav .btn{
+    display: flex;
+    text-decoration: none;
+    width:20%;
+    justify-content: space-around;
+    font-size: 1.8rem;
+    margin-left: 10%;
+    transition: 0.5s;
+
+
+}
+
+nav .btn a:hover{
+    color:#d4af37;
+    cursor:pointer;
+
+
+}
+
+nav .btn-main {
+    display: flex;
+    text-decoration: none;
+    width:35%;
+    justify-content: space-around;
+    font-size:1.7rem;
+    margin-left:5%;
+    font-size: 2rem;
+    
+}
+
+nav .btn-main a{
+    font-size: 1.8rem;
+    padding: 11px 18px;
+    border-radius: 5px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.login{
+    color:white;
+    border: 1px solid #333;
+}
+
+.login:hover{
+    color:#d4af37;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+
+}
+
+.cadastro{
+    color:#d4af37;
+    border: 1px solid #d4af37;
+    transition: 0.3s;
+}
+
+.cadastro:hover{
+    background-color:#d4af37;
+    color:black;
+    transform: translateY(-2px);
+}
+
+.agendar{
+    background-color: #d4af37;
+    color:black;
+    transition: 0.3s;
+    font-weight: bold;
+    box-shadow:1px 1px 10px #d4af37;
+}
+
+.agendar:hover{
+    transform: translateY(-2px);
+}
+
+main{
+    min-height: calc(100vh - 85px);
+    overflow: hidden;
+    box-sizing: border-box;
+    padding:10px;
+    display:flex;
+    align-items: flex-start;
+    margin-left:12%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+main span{
+    color:#d4af37;
+    margin-top:10px;
+
+}
+
+h1 {
+    margin-top: 10%;
+    font-size: 7rem;
+    line-height: 1.05; 
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.descricao{
+    font-size: 1.5rem;
+    text-align: justify;
+    font-size: 1.5rem;
+    width:45%;
+}
+
+.mainbtn{
+    padding:10px;
+    text-decoration: none;
+    color:black;
+    background:#d4af37;
+    border-radius:5px;
+    transition:0.5s;
+    margin-top:1%;
+    width:15%;
+    font-weight:bold;
+    font-size: 1.9rem;
+    text-align: center;
+    box-shadow: 0.5px 0.5px 10px #d4af37;
+
+}
+
+.mainbtn:hover{
+    transform: translateY(-2px);
+}
+
+.content-box{
+    display: flex;
+    background-color: #1c1c1c;
+    border-radius: 15px;
+    width:50vw;
+    height:60vh;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#center{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inputs{
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+
+}
+
+.txt-box{
+    width:400px;
+    height: 35px;
+    border-radius: 5px;
+    border: none;
+    box-sizing: border-box;
+    padding: 15px;
+    background-color: #333;
+    border: 1px solid #57555574;
+    color:#d4af37;
+    font-family: Arial, Helvetica, sans-serif;
+
+
+}
+
+.txt-box:hover{
+    box-shadow: 1px 1px 2.5px 0.7px  #d4af37;
+}
+
+.btn-login{
+    border:none;
+    background-color: #d4af37;
+    font-weight: bold;
+    margin-top: 10px;
+    border-radius:5px;
+    width:30%;
+    height: 40px;
+    box-sizing: border-box;
+    padding:10px;
+    transition: 0.5s;
+    box-shadow: 0.5px 0.5px 10px #d4af37;
+}
+
+.btn-login:hover{
+    transform: translateY(-2px);
+
+}
+
+
+
+
+
+
+/* =========================
+   RESPONSIVIDADE - CELULAR
+   ========================= */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+    header {
+        height: auto;
+        padding: 15px 0;
+    }
+
+    nav {
+        min-height: auto;
+        flex-direction: column;
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    /* LOGO */
+    nav .logo {
+        font-size: 2.5rem;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    /* LINKS PRINCIPAIS */
+    nav .btn {
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+        gap: 25px;
+        font-size: 1.6rem;
+    }
+
+    /* BOTÕES LOGIN / CADASTRO / AGENDAR */
+    nav .btn-main {
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    nav .btn-main a {
+        font-size: 1.5rem;
+        padding: 10px 14px;
+    }
+
+    /* CONTEÚDO */
+    main {
+        min-height: calc(100vh - 250px);
+        margin-left: 0;
+        padding: 40px 25px;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* TÍTULO */
+    h1 {
+        margin-top: 20px;
+        font-size: 4.5rem;
+        line-height: 1.1;
+        letter-spacing: -2px;
+    }
+
+    /* TEXTO */
+    .descricao {
+        width: 100%;
+        font-size: 1.5rem;
+        line-height: 1.6;
+        text-align: center;
+        max-width: 500px;
+    }
+
+    /* BOTÃO PRINCIPAL */
+    .mainbtn {
+        width: 80%;
+        max-width: 300px;
+        padding: 13px;
+        font-size: 1.7rem;
+        margin-top: 20px;
+    }
+}
+
+
+/* CELULARES PEQUENOS */
+@media (max-width: 480px) {
+
+    nav .logo {
+        font-size: 2.2rem;
+    }
+
+    nav .btn {
+        gap: 15px;
+        font-size: 1.4rem;
+    }
+
+    nav .btn-main a {
+        font-size: 1.3rem;
+        padding: 9px 11px;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+    }
+
+    .descricao {
+        font-size: 1.4rem;
+    }
+
+    .mainbtn {
+        width: 90%;
+        font-size: 1.6rem;
+    }
+}
+
+
+
