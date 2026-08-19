@@ -1,6 +1,7 @@
 <?php
 $host = "localhost:3308";
 $banco = "gama";
+$banco = "aulads";
 $usuario = "root";
 $senha = "";
 
