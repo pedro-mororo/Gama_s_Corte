@@ -6,13 +6,8 @@
     $status = "";
     $mensagem = "";
 
-    //$email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL) ?? "";
-    //$senha = $_POST["senha"] ?? "";
-
-    $email = 'gustavoGama@gmail.com';
-    $senha = 'admin';
-
-    echo password_hash($senha, PASSWORD_DEFAULT) . "<p>";
+    $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL) ?? "";
+    $senha = $_POST["senha"] ?? "";
 
     function ValidacaoLogin($pdo, $email, $senha, ){
         if(!filter_var($email, FILTER_VALIDATE_EMAIL)){

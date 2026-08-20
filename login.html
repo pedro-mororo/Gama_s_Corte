@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body id="center">
+    <div class="content-box">
+        <form id="form">
+            <div class="inputs">
+                <input type="email" class="txt-box" placeholder="Email" name="email">
+                <input type="password" class="txt-box" placeholder="Senha" name="senha">
+            </div>
+            <button type="submit" class="btn-login">Logar</button>
+        </form>
+        <p></p>
+        <div id="resposta">
+
+        </div>
+    </div>
+
+
+</body>
+
+</html>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $("#form").submit(function (e) {
+            e.preventDefault(); // evita reload da página.
+            // Aqui ele pega tudo que estava dentro do input no html.
+            var dados = $(this).serialize();
+
+            $.ajax({
+                url: "processaLogin.php",
+                type: "POST",
+                data: dados,
+                dataType: "json",
+                // mensagem se a requisição foi um sucesso.
+                success: function (response) {
+                    console.log(response);
+                    if (response.status === 'ok') {
+                        console.log("Entrei no Sucesso")
+                        window.location.href = "index.php";
+                    } else {
+                        console.log("Não tá entrando, cara.")
+                        $("#resposta").html("<p style='color:red'>" + response.mensagem + "</p>");
+                    }
+                },
+                error: function () {
+                    // mensagem caso dê erro.
+                    console.log("Deu erro")
+                    $("#resposta").html("<p style='color:red'>Erro, tente novamente mais tarde.</p>");
+                }
+            });
+
+        });
+
+    });
+
+</script>
