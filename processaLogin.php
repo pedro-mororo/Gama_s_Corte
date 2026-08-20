@@ -9,6 +9,8 @@
     $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL) ?? "";
     $senha = $_POST["senha"] ?? "";
 
+    // echo password_hash($senha, PASSWORD_DEFAULT) . "<p>";
+
     function ValidacaoLogin($pdo, $email, $senha, ){
         if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
             return["status" => "deu ruim", "mensagem" => "E-mail inválido!"];
