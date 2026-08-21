@@ -70,6 +70,6 @@ end //
 delimiter ;
 
 insert into Users (nome, email, senha, cpf, e_admin) values
-('Gustavo Gama', 'gustavoGama@gmail.com', 'admin', '123.456.789-10', true);
+('Gustavo Gama', 'gustavoGama@gmail.com', '$2y$10$JApO/mHyemEeCYnvWJIuJOiuVCLLDoLoLadyOBCtFT194mbVv9waC', '123.456.789-10', true);
 
 select * from Users;
