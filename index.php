@@ -28,7 +28,7 @@ include_once("conexao.php");
 
             <div class="btn-main">
                 <a href="login.html"class="login">Login</a>
-                <a href="cadastro.php" class="cadastro">Cadastro</a>
+                <a href="cadastro.html" class="cadastro">Cadastro</a>
                 <a href="agendamento.php" class="agendar">Agendar horário</a>
             </div>
 

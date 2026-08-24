@@ -6,15 +6,10 @@ include_once('conexao.php');
 $status = "";
 $mensagem = "";
 
-/* $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL) ?? '';
+$email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL) ?? '';
 $senha = $_POST['senha'] ?? '';
 $nome = $_POST['nome'] ?? '';
-$cpf = $_POST['cpf'] ?? ''; */
-
-$email = "pedro@gmail.com";
-$senha = "12345";
-$nome = "Pedro";
-$cpf = "12345678910";
+$cpf = $_POST['cpf'] ?? '';
 
 function ValidacaoDeUsuario($pdo, $email, $senha, $nome, $cpf)
 {
@@ -26,28 +21,24 @@ function ValidacaoDeUsuario($pdo, $email, $senha, $nome, $cpf)
         return ["status" => "erro", "mensagem" => "A senha é obrigatória."];
     }
 
-    $sql = "SELECT * FROM Users WHERE cpf= ?";
-    $stmt = $pdo -> prepare($sql);
-    $stmt -> execute([$cpf]);
-
-    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if($usuario){
-        return ["status" => "erro", "mensagem" => "CPF inválido"];
-    }
-
     $cpf = FormatarCpf($cpf);
-
-    echo $cpf . "<p>";
 
     $senha = password_hash($senha, PASSWORD_DEFAULT);
 
-    echo $senha . "<p>";
+    $sql = "SELECT * FROM Users WHERE cpf= ? OR email=?";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$cpf, $email]);
+
+    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($usuario) {
+        return ["status" => "erro", "mensagem" => "CPF ou E-mail inválido"];
+    }
 
     $sql = "INSERT INTO Users (nome, email, senha, cpf, e_admin) VALUES 
     (?, ?, ?, ?, ?)";
-    $stmt = $pdo -> prepare($sql);
-    $stmt -> execute([$nome, $email, $senha, $cpf, 0]); 
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$nome, $email, $senha, $cpf, 0]);
 
     return ["status" => "ok", "mensagem" => "Cadastro efetuado com sucesso!"];
 }
