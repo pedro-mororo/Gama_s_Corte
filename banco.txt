@@ -15,17 +15,6 @@ create table Users (
     e_admin boolean default false
 );
 
-create table Agenda (
-	id_agenda INT auto_increment primary key,
-    id_user INT,
-    id_servico INT,
-    nome_cliente VARCHAR(100),
-	data_inicio datetime not null,
-    data_fim datetime not null,
-    FOREIGN KEY (id_user) REFERENCES Users(id_user) ON DELETE CASCADE,
-    FOREIGN KEY (id_servico) REFERENCES Servicos(id_servico) ON DELETE CASCADE
-);
-
 -- Versão 2
 
 create table Servicos (
@@ -35,6 +24,17 @@ create table Servicos (
     preco DECIMAL (10,2),
     duracao TIME,
     ativo BOOL
+);
+
+create table Agenda (
+	id_agenda INT auto_increment primary key,
+    id_user INT,
+    id_servico INT,
+    nome_cliente VARCHAR(100),
+	data_inicio datetime not null,
+    data_fim datetime not null,
+    FOREIGN KEY (id_user) REFERENCES Users(id_user) ON DELETE CASCADE,
+    FOREIGN KEY (id_servico) REFERENCES Servicos(id_servico) ON DELETE CASCADE
 );
 
 delimiter //
