@@ -18,11 +18,23 @@ create table Users (
 create table Agenda (
 	id_agenda INT auto_increment primary key,
     id_user INT,
+    id_servico INT,
     nome_cliente VARCHAR(100),
-    servico VARCHAR(100),
 	data_inicio datetime not null,
     data_fim datetime not null,
-    FOREIGN KEY (id_user) REFERENCES Users(id_user) ON DELETE CASCADE
+    FOREIGN KEY (id_user) REFERENCES Users(id_user) ON DELETE CASCADE,
+    FOREIGN KEY (id_servico) REFERENCES Servicos(id_servico) ON DELETE CASCADE
+);
+
+-- Versão 2
+
+create table Servicos (
+	id_servico INT auto_increment primary key,
+    nome VARCHAR (100),
+    descricao LONGTEXT CHARACTER SET utf8mb4,
+    preco DECIMAL (10,2),
+    duracao TIME,
+    ativo BOOL
 );
 
 delimiter //
