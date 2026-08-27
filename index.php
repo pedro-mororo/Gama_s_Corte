@@ -14,14 +14,14 @@ include_once("conexao.php");
 </head>
 
 <body>
-    <header>
+    <header id="header">
         <nav>
             <div class="logo">
                 GAMA'S CORTE
             </div>
 
             <div class="btn">
-                <a>Inicio</a>
+                <a href="#">Inicio</a>
                 <a>Sobre nós</a>
                 <a>Serviços</a>
             </div>
@@ -31,6 +31,9 @@ include_once("conexao.php");
                 <a href="cadastro.html" class="cadastro">Cadastro</a>
                 <a href="agendamento.php" class="agendar">Agendar horário</a>
             </div>
+
+            <a class="user"></a> <div class="username">USERNAME</div>
+
 
         </nav>
     </header>
@@ -54,9 +57,5 @@ include_once("conexao.php");
 
 
     </main>
-
-
-
-    
 </body>
 </html>

@@ -6,24 +6,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 
 </head>
 
 <body id="center">
-    <div class="content-box">
+
+    <div class="content-box-cad">
+        <h1>Cadastro</h1>
         <form id="form">
             <div class="inputs">
-                <input type="text" class="txt-box" placeholder="Seu Nome" name="nome">
-                <input type="email" class="txt-box" placeholder="Email" name="email">
-                <input type="password" class="txt-box" placeholder="Senha" name="senha">
-                <input type="text" class="txt-box" placeholder="xxx.xxx.xxx-xx" name="cpf">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" class="txt-box" placeholder="Seu Nome" name="nome">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" class="txt-box" placeholder="Email" name="email">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" class="txt-box" placeholder="Senha" name="senha">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" class="txt-box" placeholder="CPF" name="cpf">
+                </div>
             </div>
             <button type="submit" class="btn-login">Cadastrar</button>
         </form>
-        <p></p>
-        <div id="resposta">
+        <p id="resposta"></p>
 
-        </div>
     </div>
 
 

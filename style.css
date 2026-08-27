@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
 
 html{
     font-size: 62.5%;
@@ -21,6 +21,7 @@ header{
     height: 85px;
     border-bottom: 0.1px solid #252525;
     box-sizing: border-box;
+
       
 }
 
@@ -28,7 +29,9 @@ nav{
     display: flex;
     min-height: 80px;
     align-items: center;
-    gap:50px;
+    gap:10px;
+
+
 
 }
 
@@ -52,6 +55,12 @@ nav .btn{
     transition: 0.5s;
 
 
+}
+
+nav .btn a{
+    text-decoration: none;
+    transition: 1.3s;
+    font-family: 'Playfair Display, Georgia, serif';
 }
 
 nav .btn a:hover{
@@ -129,6 +138,29 @@ main{
 
 }
 
+.user{
+    background-color: #d4af37;
+    box-shadow: inset 1px 1px 10px black;
+    border-radius:50%;
+    width:45px;
+    height: 45px;
+}
+
+.username{
+    font-family:'Playfair Display, Georgia, serif';
+    font-size:1.5rem;
+}
+
+#sobre-nos{
+    display: flex;
+    min-height:100vh;
+    flex-direction: column;
+    background-color: #3333333b;
+    
+}
+
+
+
 main span{
     color:#d4af37;
     margin-top:10px;
@@ -143,10 +175,11 @@ h1 {
 }
 
  .content-box h1{
-    font-size: 5.5rem;
+    font-size: 5rem;
     line-height: 1.05; 
     font-weight: 900;
-    letter-spacing: -1px;
+    letter-spacing: 2px;
+    font-family:'Playfair Display', Georgia, serif;
 }
 
 .descricao{
@@ -178,9 +211,12 @@ h1 {
 
 .content-box{
     display: flex;
-    background-color: #1c1c1c;
+    border: 0.5px solid #d4af374d;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.06);
+    box-shadow: inset 1px 1px 5px 1px #d4af375b;
+    background-color: #1a1919;
     border-radius: 15px;
-    width:50vw;
+    width:35vw;
     height:60vh;
     justify-content: center;
     align-items: center;
@@ -188,7 +224,31 @@ h1 {
 
 }
 
+.content-box-cad{
+    
+    display: flex;
+    border: 0.5px solid #d4af374d;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.06);
+    box-shadow: inset 1px 1px 5px 1px #d4af375b;
+    background-color: #1a1919;
+    border-radius: 20px;
+    width:45vw;
+    height:75vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+
+
+}
+
+.content-box-cad h1{
+    margin-top:100px;
+    font-family:'Playfair Display', Georgia, serif ;
+}
+
 #center{
+    background:linear-gradient(135deg,black, rgb(20, 19, 19), rgb(34, 30, 30) , rgb(39, 37, 37) , rgb(24, 18, 18), rgb(29, 28, 28));
     display:flex;
     justify-content: center;
     align-items: center;
@@ -202,6 +262,7 @@ h1 {
 }
 
 .txt-box{
+    position: relative;
     width:400px;
     height: 35px;
     border-radius: 5px;
@@ -215,22 +276,69 @@ h1 {
 
 }
 
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 400px;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #d4af37;
+    font-size: 1.6rem;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+.txt-box {
+    width: 100%;
+    height: 35px;
+
+    padding: 10px 15px 10px 40px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #333;
+    color: #d4af37;
+
+    box-sizing: border-box;
+    outline: none;
+}
+
+.txt-box:focus {
+    box-shadow: 1px 1px 5px #d4af37;
+}
+
 .txt-box:hover{
     box-shadow: 1px 1px 2.5px 0.7px  #d4af37;
 }
 
 .btn-login{
+    display: block;
     border:none;
     background-color: #d4af37;
     font-weight: bold;
-    margin-top: 15px;
+    margin: 15px auto 0;
     border-radius:5px;
-    width:100%;
+    min-width:225px;
+    padding:10px 50px;
     height: 40px;
     box-sizing: border-box;
-    padding:10px;
     transition: 0.5s;
     box-shadow: 0.5px 0.5px 10px #d4af37;
+    font-family: 'Playfair Display', Georgia, serif;
 }
 
 .btn-login:hover{
@@ -253,10 +361,11 @@ input:-webkit-autofill:focus {
 }
 
 #resposta{
-    margin-bottom: 17%;
+    margin-bottom: 15%;
     font-size: 1.4rem;
     width:100%;
     text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
 }
 
 
