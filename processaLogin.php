@@ -28,7 +28,15 @@
         $emailUsuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if($emailUsuario && password_verify($senha, $emailUsuario['senha'])){
-            $_SESSION["usuario_id"] = $emailUsuario["id_user"];
+            $_SESSION["usuario"] = [
+                "nome" => $emailUsuario["nome"],
+                "id_usuario" => $emailUsuario["id_user"],
+                "admin" => $emailUsuario["e_admin"]
+            ];
+            
+            // Depois eu faço isso. Ass: Pedro de Matos.
+            //$_SESSION["profilePic"] = 
+
             return["status" => "ok", "mensagem" => "Login efetuado com sucesso!"];
         }
         else{
