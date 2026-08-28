@@ -36,16 +36,28 @@ if(!isset($_SESSION["usuario"])){
             </div>
 
             <div class="btn-main">
-                <a href="login.html"class="login">Login</a>
-                <a href="cadastro.html" class="cadastro">Cadastro</a>
-                <a href= <?php $pagina = isset($_SESSION["usuario"]) ? "agendamento.php" : "login.php"; echo $pagina;?> 
+                <a id="btn-login" href="login.html"class="login">Login</a>
+                <a id="btn-cadastro" href="cadastro.html" class="cadastro">Cadastro</a>
+                <a href= <?php $pagina = $_SESSION["usuario"]["id_usuario"] != 0 ? "agendamento.php" : "login.html"; echo $pagina;?> 
                     class="agendar">
                     Agendar horário
                 </a>
+                <a href="paginaDeServicos.php" class="btn-servicos" id="btn-servicos">Editar Serviços</a>
                 <!-- Coloca um botão aqui com id="btn-servicos" Ass: Pedro de Matos.-->
             </div>
 
-            <a class="user"></a> <div class="username"><?php echo $_SESSION["nome"]?></div>
+            <div class="user" id="user"></div>
+            <div class="user-menu">
+                <div class="username" id="username">
+                <?php echo $_SESSION["usuario"]["nome"]; ?>
+            </div>
+
+    <div class="dropdown" id="dropdown">
+        <a href="perfil.php">Perfil</a>
+        <a href="logout.php">Sair</a>
+    </div>
+</div>
+
 
 
         </nav>
@@ -83,12 +95,32 @@ if(!isset($_SESSION["usuario"])){
     </main>
 </body>
 <script>
-    const userStatus = Number(<?php echo $_SESSION["admin"]?>);
-    const adminBtn = document.getElementById("btn-servicos")
+    const userStatus = <?php  echo json_encode($_SESSION["usuario"])?>;
+    const adminBtn = document.getElementById("btn-servicos");
+    const loginBtn = document.getElementById("btn-login");
+    const cadastroBtn = document.getElementById("btn-cadastro");
+    const user = document.getElementById("user");
+    const dropdown = document.getElementById("dropdown");
 
-    if(userStatus == 1){
-        // Botão visível
-        // adminBtn.style.display = "block";
+
+    console.log(userStatus.admin);
+    console.log(userStatus.nome);
+    console.log(userStatus.id_usuario);
+
+    if(userStatus.id_usuario == "0"){
+        loginBtn.style.display = "block";
+        cadastroBtn.style.display = "block";
+
     }
+
+    if(userStatus.admin == "1"){
+        // Botão visível
+        adminBtn.style.display = "block";
+    }
+
+user.addEventListener("click", function() {
+    dropdown.classList.toggle("show");
+});
+
 </script>
 </html>
