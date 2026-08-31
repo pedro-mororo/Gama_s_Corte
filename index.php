@@ -22,7 +22,7 @@ if(!isset($_SESSION["usuario"])){
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="bodyIndex">
     <header id="header">
         <nav>
             <div class="logo">
@@ -84,15 +84,48 @@ if(!isset($_SESSION["usuario"])){
 
         <a href="agendamento.php" class="mainbtn">Agendar horário</a>
 
-        <p id="sobreNos">
-            Lorem ipsum dolor, sit amet consectetur
-            adipisicing elit. Hic doloribus, at adipisci
-            necessitatibus non assumenda earum quia voluptatem
-            molestiae et natus totam alias nemo porro labore saepe vero esse illo?
-        </p>
-
 
     </main>
+        <section id="sobreNos">
+            <h1>
+                Sobre Nós
+            </h1>
+
+            <div class="center">
+                <div class="card">
+                    <div class="card-title">
+                        Endereço
+                    </div>
+                        <div class="card-content">
+                             Rua Luanda, 267 - Jardim Lina Cotia SP, 06716-659 
+                        </div>
+
+                    
+                </div>
+
+                <div class="card">
+                    
+                        <div class="card-title">
+                            Info 2
+                        </div>
+                            <div class="card-content">
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum reprehenderit nulla incidunt harum voluptas quasi delectus consectetur libero quae rem rerum, dignissimos amet alias ipsum? Vero adipisci cupiditate nam excepturi.
+                            </div>
+                    
+                </div>
+
+                <div class="card">         
+                        <div class="card-title">
+                            Info 3  
+                        </div>
+                            <div class="card-content">
+                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veritatis tempore ipsa laboriosam soluta atque voluptates reiciendis dolore minima? Incidunt repudiandae corporis soluta exercitationem expedita ex voluptatem natus pariatur praesentium? Perspiciatis?
+                            </div>
+                </div>
+            </div>
+
+        </section>
+
 </body>
 <script>
     const userStatus = <?php  echo json_encode($_SESSION["usuario"])?>;
@@ -120,6 +153,30 @@ if(!isset($_SESSION["usuario"])){
 
 user.addEventListener("click", function() {
     dropdown.classList.toggle("show");
+});
+
+window.onload = function() {
+    window.scrollTo(0, 0);
+};
+
+document.querySelector('a[href="#sobreNos"]').addEventListener("click", function(e) {
+    e.preventDefault();
+
+    document.querySelector("#sobreNos").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    history.replaceState(null, null, " ");
+});
+
+document.querySelector('a[href="#inicio"]').addEventListener("click", function(e) {
+    e.preventDefault();
+
+    document.querySelector("#inicio").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    history.replaceState(null, null, " ");
 });
 
 </script>

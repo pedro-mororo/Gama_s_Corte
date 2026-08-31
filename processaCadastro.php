@@ -1,5 +1,6 @@
 <?php
 // Validacao de email pro cadastro pra depois:
+session_start();
 
 include_once('conexao.php');
 
@@ -35,10 +36,22 @@ function ValidacaoDeUsuario($pdo, $email, $senha, $nome, $cpf)
         return ["status" => "erro", "mensagem" => "CPF ou E-mail inválido"];
     }
 
+    if($cpf = "CPF inválido"){
+        return ["status" => "erro", "mensagem" => "CPF inválido"];
+    } 
+
     $sql = "INSERT INTO Users (nome, email, senha, cpf, e_admin) VALUES 
     (?, ?, ?, ?, ?)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([$nome, $email, $senha, $cpf, 0]);
+
+    $novoId = $pdo -> lastInsertId();
+
+    $_SESSION["usuario"] = [
+        "id_usuario" => $novoId,
+        "nome" => $nome,
+        "e_admin" => "0"
+    ];
 
     return ["status" => "ok", "mensagem" => "Cadastro efetuado com sucesso!"];
 }
