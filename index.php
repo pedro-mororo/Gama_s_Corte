@@ -32,7 +32,7 @@ if(!isset($_SESSION["usuario"])){
             <div class="btn">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobreNos">Sobre nós</a>
-                <a>Serviços</a>
+                <a href="paginaDeServicos.php">Serviços</a>
             </div>
 
             <div class="btn-main">
@@ -82,7 +82,9 @@ if(!isset($_SESSION["usuario"])){
 
         </section>
 
-        <a href="agendamento.php" class="mainbtn">Agendar horário</a>
+        <a href="<?php $pagina = $_SESSION["usuario"]["id_usuario"] != 0 ? "agendamento.php" : "login.html"; echo $pagina;?>"
+         class="mainbtn">Agendar horário
+        </a>
 
 
     </main>
