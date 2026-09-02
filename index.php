@@ -26,7 +26,7 @@ if(!isset($_SESSION["usuario"])){
     <header id="header">
         <nav>
             <div class="logo">
-                GAMA'S CORTE
+                <img src="Imagens/logoGama.png">
             </div>
 
             <div class="btn">

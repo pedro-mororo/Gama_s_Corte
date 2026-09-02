@@ -6,7 +6,6 @@ html{
 }
 
 body{
-    background-color: black;
     color:white;
     min-height:100vh;
     font-family: Arial, Helvetica, sans-serif;
@@ -32,8 +31,10 @@ body{
 
 
 
+
+
 #bodyIndex{
-    background-color: black;
+    background:black;
     color:white;
     min-height:100vh;
     font-family: Arial, Helvetica, sans-serif;
@@ -68,13 +69,13 @@ nav{
 
 }
 
-nav .logo{
-    color:#d4af37;
-    font-weight: 800;
-    font-size: 3rem;
-    letter-spacing: 2px;
-    margin-left:3%;
-    width:10%;
+nav img{
+    height:70px;
+    margin-left:5%;
+    width:230px;
+    object-fit: cover;
+    object-position: center;
+
 
 }
 
@@ -84,7 +85,7 @@ nav .btn{
     width:20%;
     justify-content: space-around;
     font-size: 1.8rem;
-    margin-left: 10%;
+    margin-left: 5%;
     transition: 0.5s;
 
 
@@ -92,7 +93,7 @@ nav .btn{
 
 nav .btn a{
     text-decoration: none;
-    transition: 1.3s;
+    transition: 0.3s;
     font-family: 'Playfair Display, Georgia, serif';
 }
 
@@ -123,10 +124,26 @@ nav .btn-main a{
 
 }
 
+.btnSenha{
+    margin-left:250px;
+}
+
 .login{
     color:white;
     border: 1px solid #333;
     display: none;
+}
+
+#btnSenha{
+    left: auto;
+    right: 15px;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+#btnSenha:hover{
+    cursor:pointer;
+    pointer-events: auto;
 }
 
 .login:hover{
@@ -314,7 +331,7 @@ section{
  section .card{
     background-color:rgba(24, 22, 22, 0.308);
     width:40vw;
-    height:20vh;
+    min-height:20vh;
     border-radius: 15px 0px 15px 0px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.06);
     box-shadow: inset 1px 1px 5px 1px #d4af375b;
@@ -608,7 +625,8 @@ input:-webkit-autofill:focus {
 
     /* LOGO */
     nav .logo {
-        font-size: 2.5rem;
+        height:30px;
+        width:50px;
         margin-left: 0;
         text-align: center;
     }

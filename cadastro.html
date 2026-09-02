@@ -29,7 +29,8 @@
 
                 <div class="input-group">
                     <i class="fa-solid fa-lock"></i>
-                    <input type="password" class="txt-box" placeholder="Senha" name="senha">
+                    <input type="password" class="txt-box" placeholder="Senha" name="senha" id="senha">
+                    <i class="fa-solid fa-eye" id="btnSenha"></i>
                 </div>
 
                 <div class="input-group">
@@ -87,5 +88,16 @@
         });
 
     });
+
+const btnSenha = document.getElementById('btnSenha');
+const inputSenha = document.getElementById('senha');
+
+btnSenha.addEventListener('click', () => {
+    const tipo = inputSenha.getAttribute('type') === 'password' ? 'text' : 'password';
+    inputSenha.setAttribute('type', tipo);
+
+    btnSenha.classList.toggle('fa-eye');
+    btnSenha.classList.toggle('fa-eye-slash');
+});
 
 </script>
