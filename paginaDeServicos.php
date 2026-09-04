@@ -34,7 +34,7 @@
 
         //Array com os dados da tabela servicos do banco de dados 
     }catch (Exception $e) {
-        echo("Erro mambo");
+        echo("Erro ao conectar no banco de dados");
     }
 ?>
 <!DOCTYPE html>
@@ -49,7 +49,7 @@
     <div class="content-box-s">
         <div class="box-s">
             <h1>Gerenciamento de Serviços</h1>
-            <button class="btn-servicos-s">Adicionar Serviço</button>
+            <button class="btn-servicos-s" onclick="openAddModal()">Adicionar Serviço</button>
 
         </div>
         <div class="servicos-box">
@@ -79,4 +79,9 @@
         </div>
     </div>
 </body>
+
+<script>
+
+</script>
+
 </html>
