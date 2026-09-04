@@ -1,5 +1,5 @@
 <?php
-$host = "localhost:3309";
+$host = "localhost:3308";
 $banco = "gama";
 $usuario = "root";
 $senha = "";

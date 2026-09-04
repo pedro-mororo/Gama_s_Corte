@@ -244,6 +244,7 @@ nav .btn-main a{
     font-size:1.5rem;
     box-sizing: border-box;
     padding: 10px;
+    overflow-y: auto;
 
 }
 

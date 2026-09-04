@@ -36,7 +36,7 @@ function ValidacaoDeUsuario($pdo, $email, $senha, $nome, $cpf)
         return ["status" => "erro", "mensagem" => "CPF ou E-mail inválido"];
     }
 
-    if($cpf = "CPF inválido"){
+    if($cpf == "CPF inválido"){
         return ["status" => "erro", "mensagem" => "CPF inválido"];
     } 
 
