@@ -1,89 +1,80 @@
 drop database if exists Gama;
-
 create database Gama;
-
 use Gama;
 
--- Versão 1
-
+-- Tabela de Usuários (Clientes e Administradores)
 create table Users (
-	id_user INT auto_increment primary key,
-    nome VARCHAR(100),
-    email VARCHAR(100),
-    senha VARCHAR(100),
-    cpf VARCHAR(14),
+    id_user INT auto_increment primary key,
+    nome VARCHAR(100) not null,
+    email VARCHAR(100) not null unique,
+    senha VARCHAR(255) not null, -- Aumentado para suportar hashes de senha modernos
+    cpf VARCHAR(14) unique,
     e_admin boolean default false
 );
 
--- Versão 2
-
+-- Tabela de Serviços
 create table Servicos (
-	id_servico INT auto_increment primary key,
-    nome VARCHAR (100),
+    id_servico INT auto_increment primary key,
+    nome VARCHAR(100) not null,
     descricao LONGTEXT CHARACTER SET utf8mb4,
-    preco DECIMAL (10,2),
-    duracao TIME,
-    ativo BOOL
+    preco DECIMAL(10,2) not null,
+    duracao TIME not null,
+    ativo BOOL default true
 );
 
+-- Tabela de Agenda
 create table Agenda (
-	id_agenda INT auto_increment primary key,
-    id_user INT,
-    id_servico INT,
-    nome_cliente VARCHAR(100),
-	data_inicio datetime not null,
+    id_agenda INT auto_increment primary key,
+    id_user INT not null,
+    id_servico INT not null,
+    data_inicio datetime not null,
     data_fim datetime not null,
     FOREIGN KEY (id_user) REFERENCES Users(id_user) ON DELETE CASCADE,
     FOREIGN KEY (id_servico) REFERENCES Servicos(id_servico) ON DELETE CASCADE
 );
 
+-- Triggers de Validação
 delimiter //
 
 create trigger NovoAgendamento
-before insert
-on Agenda
+before insert on Agenda
 for each row
 begin
-	if new.data_inicio < now() then 
+    -- Impede agendamentos em datas passadas
+    if new.data_inicio < now() then 
         signal sqlstate '45000' 
         set message_text = 'Erro: Você não pode agendar um horário que já passou!';
     end if;
 
-	if exists (
-		select * from Agenda
+    -- Valida sobreposição de horários
+    if exists (
+        select 1 from Agenda
         where new.data_inicio < data_fim
         and new.data_fim > data_inicio
     ) then
-    signal sqlstate '45000' 
+        signal sqlstate '45000' 
         set message_text = 'Erro: Este horário já está ocupado por outro compromisso!';
     end if;
 end //
 
-delimiter ;
-
-delimiter //
-
 create trigger AvisoDeAgendamento
-before update
-on agenda
+before update on Agenda
 for each row
 begin
-	if exists (
-		select * from Agenda
+    -- Valida sobreposição ignorando o próprio registro sendo atualizado
+    if exists (
+        select 1 from Agenda
         where new.data_inicio < data_fim
         and new.data_fim > data_inicio
         and id_agenda <> new.id_agenda
     ) then
-    signal sqlstate '45000' 
+        signal sqlstate '45000' 
         set message_text = 'Erro: Este horário já está ocupado por outro compromisso!';
     end if;
 end //
 
 delimiter ;
 
+-- Carga inicial de dados
 insert into Users (nome, email, senha, cpf, e_admin) values
 ('Gustavo Gama', 'gustavoGama@gmail.com', '$2y$10$JApO/mHyemEeCYnvWJIuJOiuVCLLDoLoLadyOBCtFT194mbVv9waC', '000.000.000-00', true);
-
-select * from Users;
-
-SET SQL_SAFE_UPDATES = 0;
