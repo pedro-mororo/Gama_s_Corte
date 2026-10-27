@@ -1,4 +1,4 @@
-<?php
+cd<?php
 include_once("conexao.php");
 
 // Processamento de requisições POST (Adicionar ou Editar)

@@ -215,9 +215,7 @@ nav .btn-main a {
 }
 
 
-/* =========================
-   HERO / SEÇÃO INICIAL
-   ========================= */
+
 
 main {
     position: relative;
@@ -304,6 +302,30 @@ h1 {
     transform: translateY(-2px);
 }
 
+
+.botoes-m{
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin-left:40px;
+}
+
+.botoes-m a{
+    margin-left:10px;
+    display: inline-block;
+    width: 40%;
+    padding: 8px 20px;
+    text-align: center;
+    color: black;
+    background-color: #d4af37;
+    border-radius: 5px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0.5px 0.5px 10px #d4af37;
+    transition: 0.5s;
+}
 
 /* =========================
    SOBRE NÓS
@@ -497,7 +519,7 @@ h1 {
 .modal{
     background-color: #333;
     min-height:400px;
-    width:400px;
+    width:500px;
     border-radius:7px;
     box-sizing: border-box;
     padding:10px;

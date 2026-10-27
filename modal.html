@@ -5,35 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+
     <style>
-        body{
+        body {
             display: flex;
             justify-content: center;
             align-items: center;
         }
-    </style>
 
+        .modal .inputser,
+        .modal .inputdesc {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px 14px;
+            background-color: #1a1919;
+            color: white;
+            border: 1px solid #55504a;
+            border-radius: 6px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.5rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .modal .inputser {
+            height: 42px;
+        }
+
+        .modal .inputdesc {
+            height: 55px;
+        }
+
+        .modal .inputser:focus,
+        .modal .inputdesc:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 7px rgba(212, 175, 55, 0.25);
+        }
+
+        .modal .inputser::placeholder,
+        .modal .inputdesc::placeholder {
+            color: #888;
+        }
+    </style>
 </head>
+
 <body>
 
-      <div class="modal">
-            
-            <h2>Adicionar Novo Serviço</h2>
+    <div class="modal">
 
-                <label>Nome do Serviço</label><br>
-                <input type="text" class="inputser"></input><p></p>
+        <h2>Adicionar Novo Serviço</h2>
 
-                <label>Descrição</label><br>
-                <input type="text" class="inputdesc"></input><p></p>
+        <label>Nome do Serviço</label><br>
+        <input type="text" class="inputser" placeholder="Ex.: Corte degradê"><p></p>
 
-                <label>Nome do Serviço</label><br>
-                <input type="text" class="inputser"></input><p></p>
+        <label>Descrição</label><br>
+        <input type="text" class="inputdesc" placeholder="Descreva o serviço..."><p></p>
 
+        <label>Preço</label><br>
+        <input type="text" class="inputser"><p></p>
 
-                
-
+        <div class="botoes-m">
+            <a href="#" class="btn-cancelar">Cancelar</a>
+            <a href="#" class="btn-salvar">Salvar</a>
         </div>
 
-    
+    </div>
+
 </body>
 </html>
