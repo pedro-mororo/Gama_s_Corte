@@ -49,7 +49,7 @@
     <div class="content-box-s">
         <div class="box-s">
             <h1>Gerenciamento de Serviços</h1>
-            <button class="btn-servicos-s" onclick="openAddModal()">Adicionar Serviço</button>
+            <button class="btn-servicos-s" onclick="ativarModal()">Adicionar Serviço</button>
 
         </div>
         <div class="servicos-box">
@@ -72,18 +72,31 @@
                             echo htmlspecialchars($ativo); 
                             ?>
                         </p>
-                        <button onclick='openEditModal(<?php echo json_encode($s); ?>)'>Editar</button>
+                        <button onclick='ativarModal(<?php echo json_encode($s); ?>)'>Editar</button>
                     </div>
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
+    </div>
 
-      Div aqui
+    <div class="modal" id="modal">
+
+        <h2>Adicionar Novo Serviço</h2>
+
+        <label>Nome do Serviço</label><br>
+        <input type="text" class="inputser" placeholder="Ex.: Corte degradê"><p></p>
+
+        <label>Descrição</label><br>
+        <input type="text" class="inputdesc" placeholder="Descreva o serviço..."><p></p>
+
+        <label>Preço</label><br>
+        <input type="text" class="inputser"><p></p>
+
+        <div class="botoes-m">
+            <a href="#" class="btn-cancelar">Cancelar</a>
+            <a href="#" class="btn-salvar">Salvar</a>
+        </div>
     </div>
 </body>
-
-<script>
-
-</script>
-
+<script src="modal.js"></script>
 </html>

@@ -523,6 +523,7 @@ h1 {
     border-radius:7px;
     box-sizing: border-box;
     padding:10px;
+    z-index: 99;
 }
 
 .txt-group{
