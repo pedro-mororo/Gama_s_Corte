@@ -1,9 +1,13 @@
 <?php
-/* include_once("conexao.php");
+include_once("conexao.php");
+session_start();
 
-// Busca os serviços ativos direto do banco de dados Gama
-$sql_servicos = "SELECT id_servico, nome, preco, duracao FROM Servicos WHERE ativo = 1";
-$resultado_servicos = $conexao->query($sql_servicos); */
+$sql = "SELECT * FROM Servicos WHERE ativo = 1";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+
+$servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -14,61 +18,78 @@ $resultado_servicos = $conexao->query($sql_servicos); */
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="box">
-    <h2>Agende seu Horário</h2>
-    <form action="salvar.php" method="POST">
-        <!-- ID do Usuário: Em um sistema real, viria da Session do usuário logado -->
-        <!-- Exemplo temporário fixando o ID do Gustavo Gama (ID 1) -->
-        <input type="hidden" name="id_user" value="1">
 
-        <div class="form-group">
-            <label>Seu Nome:</label>
-            <!-- Adicionado o id="nome" para não quebrar a sua função do WhatsApp -->
-            <input type="text" id="nome" name="nome" required>
-        </div>
+<form id="form"method="post">
 
-        <div class="form-group">
-            <label>Escolha o Serviço:</label>
-            <select name="id_servico" required>
-                <option value="">Selecione um serviço...</option>
-                <?php while($servico = $resultado_servicos->fetch_assoc()): ?>
-                    <option value="<?php echo $servico['id_servico']; ?>">
-                        <?php echo $servico['nome'] . " - R$ " . number_format($servico['preco'], 2, ',', '.'); ?>
-                    </option>
-                <?php endwhile; ?>
-            </select>
-        </div>
+    <input type="hidden" name="id_user" value="<?php echo $_SESSION["usuario"]['id_usuario']; ?>">
 
-        <div class="form-group">
-            <label>Data e Horário de Início:</label>
-            <!-- Mudado para datetime-local para capturar dia e hora juntos de forma nativa -->
-            <input type="datetime-local" id="data_inicio" name="data_inicio" required>
-        </div>
+    <select name="id_servico" id="servico-selecionado" required>
+        <option value="">Selecione um serviço...</option>
 
-        <button type="submit">Confirmar Agendamento</button>
-    </form>
-</div>
+        <?php foreach($servicos as $servico):?>
+
+                <option value="<?php echo $servico["id_servico"]?>">
+                    <?php echo $servico["nome"]?>
+                </option>
+
+        <?php endforeach?>
+
+    </select>
+
+    <input type="datetime-local" id="data_inicio" name="data_inicio" required>
+
+    <button type="submit">Agendar</button>
+
+    <h1 id="resposta"></h1>
+</form>
+
 </body>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
-    // Configura a data/hora mínima permitida para agora (evita agendar no passado)
-    const agora = new Date();
-    // Ajusta o fuso horário para o formato ISO local exigido pelo input datetime-local
-    agora.setMinutes(agora.getMinutes() - agora.getTimezoneOffset());
-    const dataMinima = agora.toISOString().slice(0, 16);
-    document.getElementById('data_inicio').setAttribute('min', dataMinima);
-
-    // Sua função existente do WhatsApp (caso decida usá-la no submit futuramente)
-    function enviarWhats(event) {
-        event.preventDefault();
-
-        const nome = document.getElementById('nome').value;
-        const telefone = '5511967945044';
-        const texto = `Eae! me chamo ${nome}, gostaria de confirmar meu agendamento.`;
+    function enviarWhats(servico, data, horario) {
+        const nome = '<?php echo $_SESSION['usuario']['nome']; ?>';
+        const telefone = '5511976365314';
+        const texto = `Eae! me chamo ${nome}, gostaria de confirmar meu agendamento.\nO serviço é: ${servico}.\nPara dia: ${data} às ${horario}`;
         const msgFormatado = encodeURIComponent(texto);
 
         const url = `https://wa.me/${telefone}?text=${msgFormatado}`;
         console.log(url);
         window.open(url, '_blank');
     }
+
+    $(document).ready(function () {
+
+        $("#form").submit(function (e) {
+            e.preventDefault(); // evita reload da página.
+            // Aqui ele pega tudo que estava dentro do input no html.
+            var dados = $(this).serialize();
+
+            $.ajax({
+                url: "agendar.php",
+                type: "POST",
+                data: dados,
+                dataType: "json",
+                // mensagem se a requisição foi um sucesso.
+                success: function (response) {
+                    console.log(response);
+                    if (response.status === 'ok') {
+                        console.log("Entrei no Sucesso")
+                        $("#resposta").html("<p style='color:green'>" + response.mensagem + "</p>");
+                        enviarWhats(response.servico_nome, response.data_formatada, response.hora_formatada);
+                    } else {
+                        console.log("Não tá entrando, cara.")
+                        $("#resposta").html("<p style='color:red'>" + response.mensagem + "</p>");
+                    }
+                },
+                error: function () {
+                    // mensagem caso dê erro.
+                    console.log("Deu erro")
+                    $("#resposta").html("<p style='color:red'>Erro, tente novamente mais tarde.</p>");
+                }
+            });
+
+        });
+
+    });
 </script>
 </html>

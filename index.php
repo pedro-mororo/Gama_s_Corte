@@ -91,7 +91,7 @@ if(!isset($_SESSION["usuario"])){
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute();
 
-                $servicos = $stmt->fetchAll();
+                $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 foreach ($servicos as $servico):
             ?>
