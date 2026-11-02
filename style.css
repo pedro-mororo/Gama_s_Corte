@@ -433,6 +433,49 @@ h1 {
     box-shadow: 1px 1px 10px #d4af37;
 }
 
+.botoes-m {
+    display: flex;
+    justify-content: flex-end; /* Alinha os botões à direita */
+    gap: 12px;                 /* Cria um espaçamento de 12px entre eles */
+    margin-top: 25px;          /* Afasta os botões do último input */
+}
+
+.btn-cancelar, .btn-salvar {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    text-decoration: none; 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-cancelar:active, .btn-salvar:active {
+    transform: scale(0.97);
+}
+
+.btn-cancelar {
+    background-color: #555;
+    color: #fff;
+}
+
+.btn-cancelar:hover {
+    background-color: #666;
+}
+
+.btn-salvar {
+    background-color: #2ecc71; 
+    color: #fff;
+}
+
+.btn-salvar:hover {
+    background-color: #27ae60; 
+}
+
 .servicos-box {
     box-sizing: border-box;
     width: 100%;
@@ -516,6 +559,19 @@ h1 {
 
 /*ModalPaginadeServico*/
 
+#modal-fundo{
+    display: none;
+    justify-content: center;
+    align-items: center; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
 .modal{
     background-color: #333;
     min-height:400px;
@@ -523,7 +579,6 @@ h1 {
     border-radius:7px;
     box-sizing: border-box;
     padding:10px;
-    z-index: 99;
 }
 
 .txt-group{
