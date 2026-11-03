@@ -78,3 +78,17 @@ delimiter ;
 -- Carga inicial de dados
 insert into Users (nome, email, senha, cpf, e_admin) values
 ('Gustavo Gama', 'gustavoGama@gmail.com', '$2y$10$JApO/mHyemEeCYnvWJIuJOiuVCLLDoLoLadyOBCtFT194mbVv9waC', '000.000.000-00', true);
+
+INSERT INTO Servicos (nome, descricao, preco, duracao, ativo) VALUES 
+('Corte normal', 'Corte de cabelo padrão masculino', 40.00, '00:30:00', 1),
+('Barba', 'Serviço completo de barba com toalha quente', 25.00, '00:25:00', 1),
+('Corte + barba', 'Combo completo de corte de cabelo e barba', 60.00, '00:50:00', 1),
+('Sobrancelha', 'Design e limpeza de sobrancelha na lâmina ou pinça', 10.00, '00:15:00', 1),
+('Corte + sombrancelha', 'Combo de corte de cabelo e design de sobrancelha', 45.00, '00:40:00', 1),
+('Luzes', 'Clareamento de mechas (Preço inicial)', 120.00, '01:30:00', 1),
+('Progressiva', 'Alinhamento térmico e redução de volume (Preço inicial)', 120.00, '02:00:00', 1),
+('Limpeza de pele', 'Remoção de impurezas e hidratação facial', 20.00, '00:30:00', 1),
+('Alisante', 'Aplicação de química para alisamento capilar', 30.00, '00:45:00', 1);
+
+select * from Agenda;
+select * from Servicos;
