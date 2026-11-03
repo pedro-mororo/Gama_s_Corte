@@ -1,4 +1,44 @@
-cd<?php
+<section id="sobreNos">
+            <h1>
+                Sobre Nós e Serviços
+            </h1>
+
+            <div class="center">
+                <div class="card">
+                    <div class="card-title">
+                        Sobre Nós
+                    </div>
+                        <div class="card-content">
+                             Nós da barbearia Gama's Corte, temos como objetivo proporcionar aos nossos clientes uma experiência única e satisfatória, oferecemos serviços de corte de cabelo, barba , garantindo que cada visita seja um momento de relaxamento e estilo. Nosso compromisso é com a excelência no atendimento e a satisfação total dos nossos clientes.
+                        </div>
+
+                    
+                </div>
+
+                <div class="card">
+                    
+                        <div class="card-title">
+                            Serviços
+                        </div>
+                            <div class="card-content">
+                                Na Gama's Corte, oferecemos uma variedade de serviços de barbearia para atender às suas necessidades. Nossos serviços incluem:<p>  Cortes de cabelo modernos e clássicos<br> Aparo de barba <br> Design de sobrancelhas <br> Alisante <br> Luzes
+                            </div>
+                    
+                </div>
+
+                <div class="card">         
+                        <div class="card-title">
+                            Endereço 
+                        </div>
+                            <div class="card-content">
+                                Atualmente nosso endereço está localizado em:<p> Rua Luanda, 267 - Jardim Lina Cotia SP, 06716-659<p> Venha até nós e conheça nossos serviços, estamos ansiosos para recebê-lo em nossa barbearia.
+                            </div>
+                </div>
+            </div>
+
+        </section>
+        
+        <?php
 include_once("conexao.php");
 
 // Processamento de requisições POST (Adicionar ou Editar)

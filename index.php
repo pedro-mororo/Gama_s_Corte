@@ -94,7 +94,7 @@ if(!isset($_SESSION["usuario"])){
                 foreach ($servicos as $servico):
             ?>
                 <?php if($servico["ativo"] == 1): ?>
-                    <div class="servico">
+                    <div class="servios-visualizacao">
                             <h2><?php echo $servico["nome"]; ?></h2><p>
                                 <?php echo $servico["descricao"]; ?><p>
                                 <?php echo number_format($servico["preco"], 2, ",", "."); ?><p>

@@ -416,7 +416,7 @@ h1 {
     align-items: center;
     justify-content: space-around;
     width: 100%;
-    height: 30%;
+    height: 25%;
 }
 
 .btn-servicos-s {
@@ -438,11 +438,13 @@ h1 {
     box-shadow: 1px 1px 10px #d4af37;
 }
 
+
+
 .botoes-m {
     display: flex;
-    justify-content: flex-end; /* Alinha os botões à direita */
-    gap: 12px;                 /* Cria um espaçamento de 12px entre eles */
-    margin-top: 25px;          /* Afasta os botões do último input */
+    justify-content: flex-end; 
+    gap: 12px;                 
+    margin-top: 25px;          
 }
 
 .btn-cancelar, .btn-salvar {
@@ -481,6 +483,8 @@ h1 {
     background-color: #27ae60; 
 }
 
+
+
 .servicos-box {
     box-sizing: border-box;
     width: 100%;
@@ -493,6 +497,94 @@ h1 {
     font-size: 1.5rem;
     overflow-y: auto;
 }
+
+/* Organização dos cards de serviços */
+.servicos-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Card individual de cada serviço */
+.servios-visualizacao {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background-color: #1a1919;
+    border: 1px solid #d4af3760;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: 0.3s;
+}
+
+/* Nome do serviço */
+.servios-visualizacao strong {
+    color: #d4af37;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Informações */
+.servios-visualizacao p {
+    font-size: 1.4rem;
+    margin: 7px 0;
+    color: #ccc;
+}
+
+.servios-visualizacao span {
+    color: #d4af37;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+
+
+/* Botões */
+.botoes-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#servicos .servios-visualizacao {
+    max-width: 15%;
+    max-height:15%;
+    box-sizing: border-box;
+}
+/* Cores dos cards somente no index */
+#servicos .servios-visualizacao strong {
+    color: #d4af37;
+}
+
+#servicos .servios-visualizacao p {
+    color: #ccc;
+}
+
+#servicos .servios-visualizacao span {
+    color: #d4af37;
+}
+
+.botoes-acoes button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-editar {
+    background-color: #d4af37;
+    color: black;
+}
+
+.btn-deletar {
+    background-color: #8b2525;
+    color: white;
+}
+
 
 
 /* =========================
@@ -545,7 +637,7 @@ h1 {
 .content-box-s {
     box-sizing: border-box;
     width: 60vw;
-    height: 40vh;
+    height: 60vh;
     padding: 3%;
     background-color: #1a1919;
     border: 0.5px solid #d4af374d;
