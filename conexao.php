@@ -1,5 +1,5 @@
 <?php
-$host = "localhost:3306";
+$host = "localhost:3308";
 $banco = "gama";
 $usuario = "root";
 $senha = "";
@@ -17,7 +17,7 @@ try {
 }
 catch (PDOException $e)
 {
-    die("Erro ao encontrar com o banco, filhô: " . $e->getMessage());
+    die("Erro ao encontrar com o banco de dados, abra-o primeiro! " . $e->getMessage());
 }
 
 ?>

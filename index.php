@@ -32,7 +32,7 @@ if(!isset($_SESSION["usuario"])){
             <div class="btn">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobreNos">Sobre nós</a>
-                <a href="#servicos">Serviços</a>
+                <a href="#sobreNos">Serviços</a>
             </div>
 
             <div class="btn-main">
@@ -52,7 +52,6 @@ if(!isset($_SESSION["usuario"])){
             </div>
 
     <div class="dropdown" id="dropdown">
-        <a href="perfil.php">Perfil</a>
         <a href="logout.php">Sair</a>
     </div>
 </div>
@@ -71,13 +70,12 @@ if(!isset($_SESSION["usuario"])){
         </h1>
 
         <p class="descricao">
-            Lorem ipsum dolor, sit amet consectetur
-            adipisicing elit. Hic doloribus, at adipisci
-            necessitatibus non assumenda earum quia voluptatem
-            molestiae et natus totam alias nemo porro labore saepe vero esse illo?
+            Bem-vindo à Gama's Corte, a barbearia que combina estilo e cuidado pessoal. Estamos prontos para oferecer cortes de cabelo modernos, serviços de design de sobrancelhas entre outros serviços. Garantimos que cada visita seja uma experiência única. Agende seu horário e descubra o verdadeiro significado de estilo na Gama's Corte.
         </p>
 
         </div>
+
+        <div class="bola"></div>
 
         </section>
 
@@ -108,16 +106,16 @@ if(!isset($_SESSION["usuario"])){
 
         <section id="sobreNos">
             <h1>
-                Sobre Nós
+                Sobre Nós e Serviços
             </h1>
 
             <div class="center">
                 <div class="card">
                     <div class="card-title">
-                        Endereço
+                        Sobre Nós
                     </div>
                         <div class="card-content">
-                             Rua Luanda, 267 - Jardim Lina Cotia SP, 06716-659 
+                             Nós da barbearia Gama's Corte, temos como objetivo proporcionar aos nossos clientes uma experiência única e satisfatória, oferecemos serviços de corte de cabelo, barba , garantindo que cada visita seja um momento de relaxamento e estilo. Nosso compromisso é com a excelência no atendimento e a satisfação total dos nossos clientes.
                         </div>
 
                     
@@ -126,20 +124,20 @@ if(!isset($_SESSION["usuario"])){
                 <div class="card">
                     
                         <div class="card-title">
-                            Info 2
+                            Serviços
                         </div>
                             <div class="card-content">
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum reprehenderit nulla incidunt harum voluptas quasi delectus consectetur libero quae rem rerum, dignissimos amet alias ipsum? Vero adipisci cupiditate nam excepturi.
+                                Na Gama's Corte, oferecemos uma variedade de serviços de barbearia para atender às suas necessidades. Nossos serviços incluem:<p>  Cortes de cabelo modernos e clássicos<br> Aparo de barba <br> Design de sobrancelhas <br> Alisante <br> Luzes
                             </div>
                     
                 </div>
 
                 <div class="card">         
                         <div class="card-title">
-                            Info 3  
+                            Endereço 
                         </div>
                             <div class="card-content">
-                                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veritatis tempore ipsa laboriosam soluta atque voluptates reiciendis dolore minima? Incidunt repudiandae corporis soluta exercitationem expedita ex voluptatem natus pariatur praesentium? Perspiciatis?
+                                Atualmente nosso endereço está localizado em:<p> Rua Luanda, 267 - Jardim Lina Cotia SP, 06716-659<p> Venha até nós e conheça nossos serviços, estamos ansiosos para recebê-lo em nossa barbearia.
                             </div>
                 </div>
             </div>
