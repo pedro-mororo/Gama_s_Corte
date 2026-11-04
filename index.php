@@ -32,7 +32,8 @@ if(!isset($_SESSION["usuario"])){
             <div class="btn">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobreNos">Sobre nós</a>
-                <a href="#sobreNos">Serviços</a>
+                <a href="#servicos
+                ">Serviços</a>
             </div>
 
             <div class="btn-main">
@@ -83,25 +84,25 @@ if(!isset($_SESSION["usuario"])){
          class="mainbtn">Agendar horário
         </a>
     </main>
+
         <section id="servicos">
-            <?php 
-                $sql = "SELECT * FROM Servicos";
-                $stmt = $pdo->prepare($sql);
-                $stmt->execute();
+                <h2 class="titulo-servicos">Serviços</h2>
+            <div class="servicos-box">
+                <?php
+                    $stmt = $pdo->prepare("SELECT * FROM Servicos WHERE ativo = 1 ORDER BY id_servico DESC");
+                    $stmt->execute();
+                    $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                ?>
 
-                $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-                foreach ($servicos as $servico):
-            ?>
-                <?php if($servico["ativo"] == 1): ?>
+                <?php foreach ($servicos as $servico): ?>
                     <div class="servios-visualizacao">
-                            <h2><?php echo $servico["nome"]; ?></h2><p>
-                                <?php echo $servico["descricao"]; ?><p>
-                                <?php echo number_format($servico["preco"], 2, ",", "."); ?><p>
-                                <?php echo $servico["duracao"]; ?><p>
+                        <strong><?php echo htmlspecialchars($servico["nome"]); ?></strong>
+                        <p><?php echo htmlspecialchars($servico["descricao"]); ?></p>
+                        <span>R$ <?php echo number_format($servico["preco"], 2, ",", "."); ?></span>
+                        <p><?php echo htmlspecialchars($servico["duracao"]); ?></p>
                     </div>
-                <?php endif;?>
-            <?php endforeach;?>
+                <?php endforeach; ?>
+            </div>
         </section>
 
         <section id="sobreNos">
