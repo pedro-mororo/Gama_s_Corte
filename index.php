@@ -32,8 +32,7 @@ if(!isset($_SESSION["usuario"])){
             <div class="btn">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobreNos">Sobre nós</a>
-                <a href="#servicos
-                ">Serviços</a>
+                <a href="#servicos">Serviços</a>
             </div>
 
             <div class="btn-main">
@@ -87,8 +86,9 @@ if(!isset($_SESSION["usuario"])){
     </main>
 
         <section id="servicos">
-                <h2 class="titulo-servicos">Serviços</h2>
-            <div class="servicos-box">
+            <h2 class="titulo-servicos">Serviços</h2>
+
+            <div class="servicos-grid">
                 <?php
                     $stmt = $pdo->prepare("SELECT * FROM Servicos WHERE ativo = 1 ORDER BY id_servico DESC");
                     $stmt->execute();
