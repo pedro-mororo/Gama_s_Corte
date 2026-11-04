@@ -43,6 +43,7 @@ if(!isset($_SESSION["usuario"])){
                     Agendar horário
                 </a>
                 <a href="paginaDeServicos.php" class="btn-servicos" id="btn-servicos">Editar Serviços</a>
+                <a href="agenda.php" class="btn-servicos" id="btn-agenda">Agenda</a>
             </div>
 
             <div class="user" id="user"></div>
@@ -148,6 +149,7 @@ if(!isset($_SESSION["usuario"])){
 <script>
     const userStatus = <?php  echo json_encode($_SESSION["usuario"])?>;
     const adminBtn = document.getElementById("btn-servicos");
+    const agendaBtn = document.getElementById("btn-agenda");
     const loginBtn = document.getElementById("btn-login");
     const cadastroBtn = document.getElementById("btn-cadastro");
     const user = document.getElementById("user");
@@ -167,6 +169,8 @@ if(!isset($_SESSION["usuario"])){
     if(userStatus.admin == "1"){
         // Botão visível
         adminBtn.style.display = "block";
+        agendaBtn.style.display = "block";
+        //agendaBtn.style.display = "none";
     }
 
 user.addEventListener("click", function() {

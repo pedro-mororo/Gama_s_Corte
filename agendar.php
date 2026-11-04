@@ -41,7 +41,7 @@
         
         $dataFim->modify("+{$horas} hours +{$minutos} minutes");
 
-        $sqlConflito = "SELECT COUNT(*) FROM Agenda WHERE (data_inicio < ? AND data_fim > ?)";
+        $sqlConflito = "SELECT COUNT(*) FROM Agenda WHERE (data_inicio < ? AND data_fim > ?) AND status = 'pendente'";
         
         $stmtConflito = $pdo->prepare($sqlConflito);
         $stmtConflito->execute([
@@ -54,13 +54,14 @@
         }
 
         try {
-            $sqlInsert = "INSERT INTO Agenda (id_user, id_servico, data_inicio, data_fim) VALUES (?, ?, ?, ?)";
+            $sqlInsert = "INSERT INTO Agenda (id_user, id_servico, data_inicio, data_fim, status) VALUES (?, ?, ?, ?, ?)";
             $stmtInsert = $pdo->prepare($sqlInsert);
             $stmtInsert->execute([
                 $idUser,
                 $idServico,
                 $dataInicio->format('Y-m-d H:i:s'),
-                $dataFim->format('Y-m-d H:i:s')
+                $dataFim->format('Y-m-d H:i:s'),
+                "pendente"
             ]);
 
              return [
