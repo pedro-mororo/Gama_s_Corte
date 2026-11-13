@@ -49,6 +49,9 @@ $agendamentos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 
 <body id="bodyServico">
+    <a href="index.php" class="btn-voltar-elegante">
+        <span class="seta">&larr;</span> Voltar
+    </a>
     <div class="content-box-s">
         <div class="box-s">
             <h1>Agenda</h1>

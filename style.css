@@ -28,6 +28,47 @@ body {
     overflow-x: hidden;
 }
 
+/* 
+=========================
+BOTÃO DE VOLTAR PRO INDEX
+========================= 
+*/
+
+.btn-voltar-elegante {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    background-color: transparent;
+    color: #D4AF37;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-voltar-elegante:hover {
+    background-color: rgba(212, 175, 55, 0.12);
+    border-color: #D4AF37;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    color: #ffffff;
+}
+
+.btn-voltar-elegante .seta {
+    transition: transform 0.3s ease;
+    font-family: sans-serif;
+}
+
+.btn-voltar-elegante:hover .seta {
+    transform: translateX(-4px);
+}
 
 /* =========================
    SERVIÇOS NA PÁGINA INICIAL (GRID)
@@ -330,12 +371,12 @@ main span {
     z-index: 0;
     transform: translate(-50%, -50%);
     width: 750px;
-    height:750px;
+    height: 750px;
     border-radius: 50%;
     background: radial-gradient(circle,
-                rgba(212, 175, 55, 0.35) 0%,
-                rgba(212, 175, 55, 0.15) 45%,
-                rgba(212, 175, 55, 0) 75%);
+            rgba(212, 175, 55, 0.35) 0%,
+            rgba(212, 175, 55, 0.15) 45%,
+            rgba(212, 175, 55, 0) 75%);
     filter: blur(60px);
     pointer-events: none;
 }
@@ -352,7 +393,8 @@ h1 {
     width: 37%;
     font-size: 1.9rem;
     text-align: justify;
-    font-family:'display Playfair Display', serif; ;
+    font-family: 'display Playfair Display', serif;
+    ;
 }
 
 .mainbtn {
@@ -376,15 +418,15 @@ h1 {
 }
 
 
-.botoes-m{
+.botoes-m {
     display: flex;
     justify-content: space-between;
     width: 80%;
-    margin-left:40px;
+    margin-left: 40px;
 }
 
-.botoes-m a{
-    margin-left:10px;
+.botoes-m a {
+    margin-left: 10px;
     display: inline-block;
     width: 40%;
     padding: 8px 20px;
@@ -443,10 +485,10 @@ h1 {
     background-color: rgba(24, 22, 22, 0.308);
     border: 1px solid #d4af374d;
     border-radius: 15px 0 15px 0;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),0 0 40px rgba(212, 175, 55, 0.06),inset 1px 1px 5px 1px #d4af375b;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 175, 55, 0.06), inset 1px 1px 5px 1px #d4af375b;
     overflow: hidden;
     transition: 1.5s;
-    margin-top:75px;
+    margin-top: 75px;
 }
 
 .card:hover {
@@ -475,7 +517,7 @@ h1 {
     line-height: 1.6;
     letter-spacing: 0.3px;
     text-align: justify;
-    margin-top:35px;
+    margin-top: 35px;
 }
 
 
@@ -514,12 +556,13 @@ h1 {
 
 .botoes-m {
     display: flex;
-    justify-content: flex-end; 
-    gap: 12px;                 
-    margin-top: 25px;          
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
 }
 
-.btn-cancelar, .btn-salvar {
+.btn-cancelar,
+.btn-salvar {
     padding: 10px 20px;
     border-radius: 5px;
     font-size: 14px;
@@ -527,13 +570,14 @@ h1 {
     cursor: pointer;
     border: none;
     transition: background-color 0.2s ease, transform 0.1s ease;
-    text-decoration: none; 
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
 }
 
-.btn-cancelar:active, .btn-salvar:active {
+.btn-cancelar:active,
+.btn-salvar:active {
     transform: scale(0.97);
 }
 
@@ -547,12 +591,12 @@ h1 {
 }
 
 .btn-salvar {
-    background-color: #2ecc71; 
+    background-color: #2ecc71;
     color: #fff;
 }
 
 .btn-salvar:hover {
-    background-color: #27ae60; 
+    background-color: #27ae60;
 }
 
 
@@ -650,7 +694,7 @@ h1 {
     justify-content: center;
     align-items: center;
     background: linear-gradient(135deg, black, rgb(20, 19, 19), rgb(34, 30, 30),
-                rgb(39, 37, 37), rgb(24, 18, 18), rgb(29, 28, 28));
+            rgb(39, 37, 37), rgb(24, 18, 18), rgb(29, 28, 28));
 }
 
 .content-box {
@@ -664,11 +708,12 @@ h1 {
     border: 0.5px solid #d4af374d;
     border-radius: 15px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
-                0 0 40px rgba(212, 175, 55, 0.06),
-                inset 1px 1px 5px 1px #d4af375b;
+        0 0 40px rgba(212, 175, 55, 0.06),
+        inset 1px 1px 5px 1px #d4af375b;
 }
 
 .content-box-cad {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -679,8 +724,8 @@ h1 {
     border: 0.5px solid #d4af374d;
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
-                0 0 40px rgba(212, 175, 55, 0.06),
-                inset 1px 1px 5px 1px #d4af375b;
+        0 0 40px rgba(212, 175, 55, 0.06),
+        inset 1px 1px 5px 1px #d4af375b;
 }
 
 .content-box-cad h1 {
@@ -697,8 +742,8 @@ h1 {
     border: 0.5px solid #d4af374d;
     border-radius: 15px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
-                0 0 40px rgba(212, 175, 55, 0.06),
-                inset 1px 1px 5px 1px #d4af375b;
+        0 0 40px rgba(212, 175, 55, 0.06),
+        inset 1px 1px 5px 1px #d4af375b;
     font-size: 3rem;
 }
 
@@ -710,10 +755,10 @@ h1 {
 
 /*ModalPaginadeServico*/
 
-#modal-fundo{
+#modal-fundo {
     display: none;
     justify-content: center;
-    align-items: center; 
+    align-items: center;
     position: fixed;
     top: 0;
     left: 0;
@@ -723,26 +768,26 @@ h1 {
     z-index: 9999;
 }
 
-.modal{
+.modal {
     background-color: #333;
-    min-height:400px;
-    width:500px;
-    border-radius:7px;
+    min-height: 400px;
+    width: 500px;
+    border-radius: 7px;
     box-sizing: border-box;
-    padding:20px;
+    padding: 20px;
 }
 
-.txt-group{
+.txt-group {
     display: flex;
     flex-direction: column;
 
 }
 
-.modal label{
+.modal label {
     font-size: 1.7rem;
-    margin-top:10px;
+    margin-top: 10px;
     margin-bottom: 15px;
-    
+
 }
 
 .inputs {
@@ -752,18 +797,18 @@ h1 {
     gap: 20px;
 }
 
-.inputser{
-    margin-top:5px;
-    margin-bottom:20px;
-    width:450px;
-    height:25px;
+.inputser {
+    margin-top: 5px;
+    margin-bottom: 20px;
+    width: 450px;
+    height: 25px;
     border-radius: 5px;
     border: none;
     border: 1px solid #d4af37;
 }
 
-.inputdesc{
-    height:55px;
+.inputdesc {
+    height: 55px;
     width: 450px;
     border-radius: 5px;
     border: none;
