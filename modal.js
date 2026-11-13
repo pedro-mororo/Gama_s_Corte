@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     window.modalNome = document.getElementById("modal-nome");
     window.modalDescricao = document.getElementById("modal-descricao");
     window.modalPreco = document.getElementById("modal-preco");
+    window.modalDuracao = document.getElementById("modal-duracao"); // <-- Adicionado
+    window.modalAtivo = document.getElementById("modal-ativo");     // <-- Adicionado
 });
 
 function activarModal() { console.warn("Use ativarModal(dados) ou fecharModal()"); }
@@ -18,8 +20,12 @@ function ativarModal(dados = null) {
         window.modalAction.value = "edit";
         window.modalId.value = dados.id_servico;
         window.modalNome.value = dados.nome;
-        window.modalDescricao.value = dados.descricao;
+        window.modalDescricao.value = dados.descricao || "";
         window.modalPreco.value = dados.preco;
+        
+        window.modalDuracao.value = dados.duracao || "00:00:00"; 
+        
+        window.modalAtivo.checked = (dados.ativo == 1 || dados.ativo == true || dados.ativo == "1"); 
     } else {
         window.modalTitulo.innerText = "Adicionar Novo Serviço";
         window.modalAction.value = "add";
@@ -27,6 +33,8 @@ function ativarModal(dados = null) {
         window.modalNome.value = "";
         window.modalDescricao.value = "";
         window.modalPreco.value = "";
+        window.modalDuracao.value = "00:45:00"; 
+        window.modalAtivo.checked = true;
     }
 
     window.modalFundo.style.display = "flex";
